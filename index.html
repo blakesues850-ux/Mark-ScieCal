@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mark ScieCal</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap');
+
+:root {
+  --ink: #000000;
+  --paper: #f65e00;
+  --accent: #ff0000;
+  --amber: #00ff1a;
+  --slate: #000000;
+  --line: #000000;
+  --card: #FFFFFF;
+}
+* { box-sizing: border-box; }
+html, body { margin:0; padding:0; }
+body {
+  background: var(--paper);
+  color: var(--slate);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.55;
+  background-image:
+    linear-gradient(rgba(27,31,59,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(27,31,59,0.035) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+h1,h2,h3 { font-family:'Fraunces',Georgia,serif; color:var(--ink); line-height:1.15; margin-top:0; }
+a { color: var(--accent); text-decoration:none; cursor:pointer; }
+a:hover { text-decoration: underline; }
+
+.site-header { background: var(--ink); color: var(--paper); position: sticky; top:0; z-index:20; border-bottom:3px solid var(--amber); }
+.nav-wrap { max-width:1100px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; padding:0.6rem 1.25rem; flex-wrap:wrap; gap:0.5rem; }
+.brand { display:flex; align-items:center; gap:0.6rem; color:var(--paper); }
+.brand svg { display:block; }
+.brand-name { font-family:'Fraunces',serif; font-weight:700; font-size:1.35rem; }
+.brand-name span { color: var(--amber); }
+.main-nav ul { list-style:none; display:flex; flex-wrap:wrap; gap:0.25rem; margin:0; padding:0; }
+.main-nav a { color:var(--paper); font-weight:500; font-size:0.95rem; padding:0.5rem 0.75rem; border-radius:6px; display:inline-block; }
+.main-nav a:hover { background:rgba(255,255,255,0.08); text-decoration:none; }
+.main-nav a.active { background:var(--accent); color:var(--ink); font-weight:600; }
+
+.banner { max-width:1100px; margin:2rem auto 0; padding:3rem 1.5rem; background:var(--ink); color:var(--paper); border-radius:18px; position:relative; overflow:hidden; }
+.banner::after { content:""; position:absolute; right:-60px; bottom:-60px; width:220px; height:220px; border-radius:50%; background:radial-gradient(circle, rgba(46,196,182,0.35), transparent 70%); }
+.banner .eyebrow { font-family:'IBM Plex Mono',monospace; color:var(--amber); letter-spacing:0.08em; font-size:0.85rem; text-transform:uppercase; }
+.banner h1 { color:var(--paper); font-size:clamp(1.8rem,4vw,2.6rem); margin:0.4rem 0 0.8rem; }
+.banner p { max-width:46ch; font-size:1.05rem; color:#D9DCEA; }
+.banner .cta { display:inline-block; margin-top:1.2rem; background:var(--amber); color:var(--ink); font-weight:600; padding:0.65rem 1.3rem; border-radius:8px; }
+.banner .cta:hover { text-decoration:none; filter:brightness(1.05); }
+
+main { max-width:1100px; margin:0 auto; padding:2.5rem 1.5rem 4rem; }
+.page-title { font-size:clamp(1.6rem,3.4vw,2.2rem); margin-bottom:0.25rem; }
+.page-lede { color:#000000; max-width:60ch; margin-bottom:2rem; }
+
+.feature-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1.1rem; margin:2.5rem 0; }
+.feature-card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:1.3rem; border-top:4px solid var(--accent); }
+.feature-card h3 { font-size:1.1rem; margin-bottom:0.35rem; }
+.feature-card p { font-size:0.92rem; color:#565A72; margin:0; }
+
+.calc-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.25rem; }
+.calc-card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:1.4rem; box-shadow:0 1px 2px rgba(27,31,59,0.04); }
+.calc-card h3 { font-size:1.15rem; margin-bottom:0.15rem; }
+.formula { font-family:'IBM Plex Mono',monospace; background:#F0EFE6; color:var(--ink); display:inline-block; padding:0.25rem 0.6rem; border-radius:6px; font-size:0.9rem; margin:0.4rem 0 1rem; }
+.calc-card label { display:block; font-size:0.85rem; font-weight:600; color:var(--ink); margin:0.6rem 0 0.25rem; }
+.calc-card input[type="number"], .calc-card input[type="text"] { width:100%; padding:0.5rem 0.6rem; border:1px solid var(--line); border-radius:8px; font-family:'IBM Plex Mono',monospace; font-size:0.95rem; background:#FBFBF8; }
+.solve-btn { margin-top:1rem; width:100%; background:var(--ink); color:var(--paper); border:none; padding:0.65rem 1rem; border-radius:8px; font-weight:600; font-size:0.95rem; cursor:pointer; transition:background 0.15s ease; }
+.solve-btn:hover { background:#2A2F55; }
+.output { margin-top:0.9rem; background:#FFF7E6; border:1px dashed var(--amber); border-radius:8px; padding:0.6rem 0.75rem; font-family:'IBM Plex Mono',monospace; font-weight:600; color:var(--ink); min-height:1.4em; }
+
+.sci-calc { max-width:380px; margin:0 auto; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:1.25rem; box-shadow:0 2px 10px rgba(27,31,59,0.08); }
+#sci-display { width:100%; font-family:'IBM Plex Mono',monospace; font-size:1.6rem; text-align:right; padding:0.8rem 0.9rem; border-radius:10px; border:1px solid var(--line); background:var(--ink); color:#F7F7F2; margin-bottom:0.9rem; }
+.sci-pad { display:grid; grid-template-columns:repeat(4,1fr); gap:0.5rem; }
+.sci-pad button { padding:0.75rem 0; font-size:1rem; font-family:'IBM Plex Mono',monospace; border:1px solid var(--line); border-radius:8px; background:#F0EFE6; color:var(--ink); cursor:pointer; }
+.sci-pad button:hover { background:#E4E2D4; }
+.sci-pad button.op { background:var(--accent); color:var(--ink); font-weight:600; }
+.sci-pad button.eq { background:var(--amber); font-weight:700; }
+.sci-pad button.clear { background:#E4536B; color:#fff; }
+.sci-pad button.wide { grid-column:span 2; }
+
+.about-wrap { display:grid; grid-template-columns:220px 1fr; gap:2.2rem; align-items:start; }
+.about-photo svg { width:100%; border-radius:14px; border:1px solid var(--line); display:block; }
+.about-info dt { font-family:'IBM Plex Mono',monospace; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--accent); margin-top:1rem; }
+.about-info dd { margin:0.15rem 0 0; color:var(--slate); }
+@media (max-width:620px) { .about-wrap { grid-template-columns:1fr; } .about-photo { max-width:200px; margin:0 auto; } }
+
+.site-footer { background:var(--ink); color:#C7CAD9; text-align:center; padding:1.6rem 1rem; font-size:0.9rem; }
+.site-footer span { color:var(--amber); }
+
+.page { display:none; }
+.page.active { display:block; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <a class="brand" onclick="showPage('home')">
+      <svg width="36" height="36" viewBox="0 0 240 240"><rect x="4" y="4" width="232" height="232" rx="40" fill="#1B1F3B"/><polyline points="50,130 90,170 190,60" stroke="#2EC4B6" stroke-width="18" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="188" cy="60" r="16" fill="#FFB627"/></svg>
+      <span class="brand-name">Mark<span>ScieCal</span></span>
+    </a>
+    <nav class="main-nav">
+      <ul>
+        <li><a data-page="home" onclick="showPage('home')" class="active">Home</a></li>
+        <li><a data-page="calculator" onclick="showPage('calculator')">Calculator</a></li>
+        <li><a data-page="diameter" onclick="showPage('diameter')">Diameter</a></li>
+        <li><a data-page="area" onclick="showPage('area')">Area</a></li>
+        <li><a data-page="volume" onclick="showPage('volume')">Volume</a></li>
+        <li><a data-page="perimeter" onclick="showPage('perimeter')">Perimeter</a></li>
+        <li><a data-page="about" onclick="showPage('about')">About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= HOME ================= -->
+<section id="page-home" class="page active">
+  <div class="banner">
+    <p class="eyebrow">// we learn · we solve · we win</p>
+    <h1>Welcome to Mark ScieCal!</h1>
+    <p>Math Nexus is a simple mathematics website created to help students solve different mathematical formulas quickly and accurately. Pick a topic below and let the calculator do the arithmetic.</p>
+    <a class="cta" onclick="showPage('calculator')">Open the calculator →</a>
+  </div>
+  <main>
+    <h2 class="page-title">What you'll find here</h2>
+    <p class="page-lede">Every page pairs a short explanation with a working calculator, so you can check the formula and get an instant answer.</p>
+    <div class="feature-grid">
+      <div class="feature-card"><h3>Scientific Calculator</h3><p>Addition, subtraction, multiplication, division, percentage, square root, exponents, and parentheses.</p></div>
+      <div class="feature-card"><h3>Diameter Tools</h3><p>Find a circle's diameter, radius, or circumference in one click.</p></div>
+      <div class="feature-card"><h3>Area Formulas</h3><p>Six shape calculators — rectangle, square, triangle, circle, parallelogram, and trapezoid.</p></div>
+      <div class="feature-card"><h3>Volume Formulas</h3><p>Cube, cylinder, cone, sphere, and rectangular prism, solved instantly.</p></div>
+      <div class="feature-card"><h3>Perimeter Formulas</h3><p>Measure the boundary of rectangles, squares, triangles, circles, and parallelograms.</p></div>
+      <div class="feature-card"><h3>About the Programmer</h3><p>Meet the student behind Math Hub and see what was learned building it.</p></div>
+    </div>
+  </main>
+</section>
+
+<!-- ================= CALCULATOR ================= -->
+<section id="page-calculator" class="page">
+  <main>
+    <h1 class="page-title">Scientific Calculator</h1>
+    <p class="page-lede">Supports addition, subtraction, multiplication, division, percentage, square root, exponents, and parentheses.</p>
+    <div class="sci-calc">
+      <input type="text" id="sci-display" value="0" disabled aria-label="Calculator display">
+      <div class="sci-pad">
+        <button class="clear" onclick="sciClear()">C</button>
+        <button onclick="sciBackspace()">⌫</button>
+        <button onclick="sciInput('(')">(</button>
+        <button onclick="sciInput(')')">)</button>
+        <button onclick="sciInput('7')">7</button>
+        <button onclick="sciInput('8')">8</button>
+        <button onclick="sciInput('9')">9</button>
+        <button class="op" onclick="sciInput('/')">÷</button>
+        <button onclick="sciInput('4')">4</button>
+        <button onclick="sciInput('5')">5</button>
+        <button onclick="sciInput('6')">6</button>
+        <button class="op" onclick="sciInput('*')">×</button>
+        <button onclick="sciInput('1')">1</button>
+        <button onclick="sciInput('2')">2</button>
+        <button onclick="sciInput('3')">3</button>
+        <button class="op" onclick="sciInput('-')">−</button>
+        <button onclick="sciInput('0')">0</button>
+        <button onclick="sciInput('.')">.</button>
+        <button onclick="sciInput('%')">%</button>
+        <button class="op" onclick="sciInput('+')">+</button>
+        <button onclick="sciInput('sqrt(')">√</button>
+        <button onclick="sciInput('^')">xʸ</button>
+        <button class="eq wide" onclick="sciEquals()">=</button>
+      </div>
+    </div>
+  </main>
+</section>
+
+<!-- ================= DIAMETER ================= -->
+<section id="page-diameter" class="page">
+  <main>
+    <h1 class="page-title">Diameter Formulas</h1>
+    <p class="page-lede">Three calculators for circle measurements: diameter, radius, and circumference.</p>
+    <div class="calc-grid">
+      <div class="calc-card">
+        <h3>Diameter</h3><p class="formula">d = 2r</p>
+        <label for="dia-radius">Radius (r)</label>
+        <input type="number" id="dia-radius" placeholder="e.g. 5">
+        <button class="solve-btn" onclick="solveDiameter()">Solve</button>
+        <div class="output" id="dia-output"></div>
+      </div>
+      <div class="calc-card">
+        <h3>Radius</h3><p class="formula">r = d / 2</p>
+        <label for="rad-diameter">Diameter (d)</label>
+        <input type="number" id="rad-diameter" placeholder="e.g. 10">
+        <button class="solve-btn" onclick="solveRadius()">Solve</button>
+        <div class="output" id="rad-output"></div>
+      </div>
+      <div class="calc-card">
+        <h3>Circumference</h3><p class="formula">c = 2πr</p>
+        <label for="circ-radius">Radius (r)</label>
+        <input type="number" id="circ-radius" placeholder="e.g. 5">
+        <button class="solve-btn" onclick="solveCircumference()">Solve</button>
+        <div class="output" id="circ-output"></div>
+      </div>
+    </div>
+  </main>
+</section>
+
+<!-- ================= AREA ================= -->
+<section id="page-area" class="page">
+  <main>
+    <h1 class="page-title">Area Formulas</h1>
+    <p class="page-lede">Six calculators for the most common shapes.</p>
+    <div class="calc-grid">
+      <div class="calc-card"><h3>Rectangle</h3><p class="formula">A = l × w</p>
+        <label for="rect-l">Length</label><input type="number" id="rect-l">
+        <label for="rect-w">Width</label><input type="number" id="rect-w">
+        <button class="solve-btn" onclick="solveAreaRectangle()">Solve</button>
+        <div class="output" id="rect-area-output"></div></div>
+      <div class="calc-card"><h3>Square</h3><p class="formula">A = s²</p>
+        <label for="square-s">Side</label><input type="number" id="square-s">
+        <button class="solve-btn" onclick="solveAreaSquare()">Solve</button>
+        <div class="output" id="square-area-output"></div></div>
+      <div class="calc-card"><h3>Triangle</h3><p class="formula">A = ½ × b × h</p>
+        <label for="tri-b">Base</label><input type="number" id="tri-b">
+        <label for="tri-h">Height</label><input type="number" id="tri-h">
+        <button class="solve-btn" onclick="solveAreaTriangle()">Solve</button>
+        <div class="output" id="tri-area-output"></div></div>
+      <div class="calc-card"><h3>Circle</h3><p class="formula">A = πr²</p>
+        <label for="circ-a-r">Radius</label><input type="number" id="circ-a-r">
+        <button class="solve-btn" onclick="solveAreaCircle()">Solve</button>
+        <div class="output" id="circ-area-output"></div></div>
+      <div class="calc-card"><h3>Parallelogram</h3><p class="formula">A = b × h</p>
+        <label for="para-b">Base</label><input type="number" id="para-b">
+        <label for="para-h">Height</label><input type="number" id="para-h">
+        <button class="solve-btn" onclick="solveAreaParallelogram()">Solve</button>
+        <div class="output" id="para-area-output"></div></div>
+      <div class="calc-card"><h3>Trapezoid</h3><p class="formula">A = ½ × (a + b) × h</p>
+        <label for="trap-a">Base a</label><input type="number" id="trap-a">
+        <label for="trap-b">Base b</label><input type="number" id="trap-b">
+        <label for="trap-h">Height</label><input type="number" id="trap-h">
+        <button class="solve-btn" onclick="solveAreaTrapezoid()">Solve</button>
+        <div class="output" id="trap-area-output"></div></div>
+    </div>
+  </main>
+</section>
+
+<!-- ================= VOLUME ================= -->
+<section id="page-volume" class="page">
+  <main>
+    <h1 class="page-title">Volume Formulas</h1>
+    <p class="page-lede">Five calculators for common 3D solids.</p>
+    <div class="calc-grid">
+      <div class="calc-card"><h3>Cube</h3><p class="formula">V = s³</p>
+        <label for="cube-s">Side</label><input type="number" id="cube-s">
+        <button class="solve-btn" onclick="solveVolumeCube()">Solve</button>
+        <div class="output" id="cube-vol-output"></div></div>
+      <div class="calc-card"><h3>Cylinder</h3><p class="formula">V = πr²h</p>
+        <label for="cyl-r">Radius</label><input type="number" id="cyl-r">
+        <label for="cyl-h">Height</label><input type="number" id="cyl-h">
+        <button class="solve-btn" onclick="solveVolumeCylinder()">Solve</button>
+        <div class="output" id="cyl-vol-output"></div></div>
+      <div class="calc-card"><h3>Cone</h3><p class="formula">V = ⅓πr²h</p>
+        <label for="cone-r">Radius</label><input type="number" id="cone-r">
+        <label for="cone-h">Height</label><input type="number" id="cone-h">
+        <button class="solve-btn" onclick="solveVolumeCone()">Solve</button>
+        <div class="output" id="cone-vol-output"></div></div>
+      <div class="calc-card"><h3>Sphere</h3><p class="formula">V = 4/3 πr³</p>
+        <label for="sph-r">Radius</label><input type="number" id="sph-r">
+        <button class="solve-btn" onclick="solveVolumeSphere()">Solve</button>
+        <div class="output" id="sph-vol-output"></div></div>
+      <div class="calc-card"><h3>Rectangular Prism</h3><p class="formula">V = l × w × h</p>
+        <label for="prism-l">Length</label><input type="number" id="prism-l">
+        <label for="prism-w">Width</label><input type="number" id="prism-w">
+        <label for="prism-h">Height</label><input type="number" id="prism-h">
+        <button class="solve-btn" onclick="solveVolumePrism()">Solve</button>
+        <div class="output" id="prism-vol-output"></div></div>
+    </div>
+  </main>
+</section>
+
+<!-- ================= PERIMETER ================= -->
+<section id="page-perimeter" class="page">
+  <main>
+    <h1 class="page-title">Perimeter Formulas</h1>
+    <p class="page-lede">Five calculators for measuring the boundary of a shape.</p>
+    <div class="calc-grid">
+      <div class="calc-card"><h3>Rectangle</h3><p class="formula">P = 2(l + w)</p>
+        <label for="per-rect-l">Length</label><input type="number" id="per-rect-l">
+        <label for="per-rect-w">Width</label><input type="number" id="per-rect-w">
+        <button class="solve-btn" onclick="solvePerimeterRectangle()">Solve</button>
+        <div class="output" id="per-rect-output"></div></div>
+      <div class="calc-card"><h3>Square</h3><p class="formula">P = 4s</p>
+        <label for="per-square-s">Side</label><input type="number" id="per-square-s">
+        <button class="solve-btn" onclick="solvePerimeterSquare()">Solve</button>
+        <div class="output" id="per-square-output"></div></div>
+      <div class="calc-card"><h3>Triangle</h3><p class="formula">P = a + b + c</p>
+        <label for="per-tri-a">Side a</label><input type="number" id="per-tri-a">
+        <label for="per-tri-b">Side b</label><input type="number" id="per-tri-b">
+        <label for="per-tri-c">Side c</label><input type="number" id="per-tri-c">
+        <button class="solve-btn" onclick="solvePerimeterTriangle()">Solve</button>
+        <div class="output" id="per-tri-output"></div></div>
+      <div class="calc-card"><h3>Circle (Circumference)</h3><p class="formula">C = 2πr</p>
+        <label for="per-circ-r">Radius</label><input type="number" id="per-circ-r">
+        <button class="solve-btn" onclick="solvePerimeterCircle()">Solve</button>
+        <div class="output" id="per-circ-output"></div></div>
+      <div class="calc-card"><h3>Parallelogram</h3><p class="formula">P = 2(a + b)</p>
+        <label for="per-para-a">Side a</label><input type="number" id="per-para-a">
+        <label for="per-para-b">Side b</label><input type="number" id="per-para-b">
+        <button class="solve-btn" onclick="solvePerimeterParallelogram()">Solve</button>
+        <div class="output" id="per-para-output"></div></div>
+    </div>
+  </main>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="page-about" class="page">
+  <main>
+    <h1 class="page-title">About the Programmer</h1>
+    <p class="page-lede"></p>
+    <div class="about-wrap">
+      <img src="mark.jpg" alt="">
+        
+      </div>
+      <div class="about-info">
+        <dl>
+          <dt>Full Name</dt><dd>Mark Ian O. Nagal</dd>
+          <dt>Grade &amp; Section</dt><dd>Grade 10 - Isaac Newton</dd>
+          <dt>School</dt><dd>Manolo Fortich National Highschool</dd>
+          <dt>Short Biography</dt><dd>I am a student passionate about technology and problem-solving. I enjoy exploring math because it sharpens my logical thinking, and coding because it allows me to bring creative ideas to life. Outside of academics, I like reading, playing strategy games, and learning new skills that challenge me to grow.</dd>
+          <dt>Skills Learned</dt><dd>HTML page structure and semantic tags
+
+CSS layout with Flexbox and Grid
+
+Responsive design using media queries
+
+JavaScript DOM manipulation and event handling
+
+Form input validation
+
+Publishing websites with GitHub Pages</dd>
+          <dt>Reflection</dt><dd>Building this website taught me how to combine design and functionality using HTML, CSS, and JavaScript. I learned the importance of clean code, responsive layouts, and user-friendly interactions. Most importantly, this project gave me confidence in my ability to create and share my work online through GitHub Pages.</dd>
+        </dl>
+      </div>
+    </div>
+  </main>
+</section>
+
+<footer class="site-footer">
+  <p>&copy; 2026 Math Hub — built by a Grade 10 student. <span>"We Learn • We Solve • We Win"</span></p>
+</footer>
+
+<script>
+/* ---------- page switching (this part only exists for this preview;
+   your real site uses separate .html files instead) ---------- */
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  document.querySelectorAll('.main-nav a').forEach(a => a.classList.remove('active'));
+  document.querySelector('.main-nav a[data-page="' + name + '"]').classList.add('active');
+  window.scrollTo({top:0, behavior:'instant'});
+}
+
+/* ---------- shared helpers ---------- */
+function getNumber(id){ return parseFloat(document.getElementById(id).value); }
+function setOutput(id, text){ document.getElementById(id).textContent = text; }
+function round(num){ return Math.round(num * 10000) / 10000; }
+function allValid(values){ return values.every(v => !isNaN(v) && isFinite(v)); }
+
+/* ---------- diameter ---------- */
+function solveDiameter(){ const r=getNumber("dia-radius"); if(!allValid([r])){setOutput("dia-output","Please enter a valid radius.");return;} setOutput("dia-output",`Diameter = ${round(2*r)}`); }
+function solveRadius(){ const d=getNumber("rad-diameter"); if(!allValid([d])){setOutput("rad-output","Please enter a valid diameter.");return;} setOutput("rad-output",`Radius = ${round(d/2)}`); }
+function solveCircumference(){ const r=getNumber("circ-radius"); if(!allValid([r])){setOutput("circ-output","Please enter a valid radius.");return;} setOutput("circ-output",`Circumference = ${round(2*Math.PI*r)}`); }
+
+/* ---------- area ---------- */
+function solveAreaRectangle(){ const l=getNumber("rect-l"),w=getNumber("rect-w"); if(!allValid([l,w])){setOutput("rect-area-output","Please enter valid numbers.");return;} setOutput("rect-area-output",`Area = ${round(l*w)}`); }
+function solveAreaSquare(){ const s=getNumber("square-s"); if(!allValid([s])){setOutput("square-area-output","Please enter a valid side length.");return;} setOutput("square-area-output",`Area = ${round(s*s)}`); }
+function solveAreaTriangle(){ const b=getNumber("tri-b"),h=getNumber("tri-h"); if(!allValid([b,h])){setOutput("tri-area-output","Please enter valid numbers.");return;} setOutput("tri-area-output",`Area = ${round(0.5*b*h)}`); }
+function solveAreaCircle(){ const r=getNumber("circ-a-r"); if(!allValid([r])){setOutput("circ-area-output","Please enter a valid radius.");return;} setOutput("circ-area-output",`Area = ${round(Math.PI*r*r)}`); }
+function solveAreaParallelogram(){ const b=getNumber("para-b"),h=getNumber("para-h"); if(!allValid([b,h])){setOutput("para-area-output","Please enter valid numbers.");return;} setOutput("para-area-output",`Area = ${round(b*h)}`); }
+function solveAreaTrapezoid(){ const a=getNumber("trap-a"),b=getNumber("trap-b"),h=getNumber("trap-h"); if(!allValid([a,b,h])){setOutput("trap-area-output","Please enter valid numbers.");return;} setOutput("trap-area-output",`Area = ${round(0.5*(a+b)*h)}`); }
+
+/* ---------- volume ---------- */
+function solveVolumeCube(){ const s=getNumber("cube-s"); if(!allValid([s])){setOutput("cube-vol-output","Please enter a valid side length.");return;} setOutput("cube-vol-output",`Volume = ${round(s**3)}`); }
+function solveVolumeCylinder(){ const r=getNumber("cyl-r"),h=getNumber("cyl-h"); if(!allValid([r,h])){setOutput("cyl-vol-output","Please enter valid numbers.");return;} setOutput("cyl-vol-output",`Volume = ${round(Math.PI*r*r*h)}`); }
+function solveVolumeCone(){ const r=getNumber("cone-r"),h=getNumber("cone-h"); if(!allValid([r,h])){setOutput("cone-vol-output","Please enter valid numbers.");return;} setOutput("cone-vol-output",`Volume = ${round((1/3)*Math.PI*r*r*h)}`); }
+function solveVolumeSphere(){ const r=getNumber("sph-r"); if(!allValid([r])){setOutput("sph-vol-output","Please enter a valid radius.");return;} setOutput("sph-vol-output",`Volume = ${round((4/3)*Math.PI*r**3)}`); }
+function solveVolumePrism(){ const l=getNumber("prism-l"),w=getNumber("prism-w"),h=getNumber("prism-h"); if(!allValid([l,w,h])){setOutput("prism-vol-output","Please enter valid numbers.");return;} setOutput("prism-vol-output",`Volume = ${round(l*w*h)}`); }
+
+/* ---------- perimeter ---------- */
+function solvePerimeterRectangle(){ const l=getNumber("per-rect-l"),w=getNumber("per-rect-w"); if(!allValid([l,w])){setOutput("per-rect-output","Please enter valid numbers.");return;} setOutput("per-rect-output",`Perimeter = ${round(2*(l+w))}`); }
+function solvePerimeterSquare(){ const s=getNumber("per-square-s"); if(!allValid([s])){setOutput("per-square-output","Please enter a valid side length.");return;} setOutput("per-square-output",`Perimeter = ${round(4*s)}`); }
+function solvePerimeterTriangle(){ const a=getNumber("per-tri-a"),b=getNumber("per-tri-b"),c=getNumber("per-tri-c"); if(!allValid([a,b,c])){setOutput("per-tri-output","Please enter valid numbers.");return;} setOutput("per-tri-output",`Perimeter = ${round(a+b+c)}`); }
+function solvePerimeterCircle(){ const r=getNumber("per-circ-r"); if(!allValid([r])){setOutput("per-circ-output","Please enter a valid radius.");return;} setOutput("per-circ-output",`Circumference = ${round(2*Math.PI*r)}`); }
+function solvePerimeterParallelogram(){ const a=getNumber("per-para-a"),b=getNumber("per-para-b"); if(!allValid([a,b])){setOutput("per-para-output","Please enter valid numbers.");return;} setOutput("per-para-output",`Perimeter = ${round(2*(a+b))}`); }
+
+/* ---------- scientific calculator ---------- */
+let sciExpression = "";
+const SCI_ALLOWED = /^[0-9+\-*/.()%^a-z]*$/;
+function sciRender(){ document.getElementById("sci-display").value = sciExpression === "" ? "0" : sciExpression; }
+function sciInput(value){ const attempt = sciExpression + value; if(!SCI_ALLOWED.test(attempt)) return; sciExpression = attempt; sciRender(); }
+function sciClear(){ sciExpression = ""; sciRender(); }
+function sciBackspace(){ sciExpression = sciExpression.slice(0, -1); sciRender(); }
+function sciEquals(){
+  if (sciExpression === "") return;
+  let jsExpr = sciExpression.replace(/\^/g, "**").replace(/sqrt\(/g, "Math.sqrt(").replace(/(\d+(\.\d+)?)%/g, "($1/100)");
+  try {
+    const result = Function(`"use strict"; return (${jsExpr});`)();
+    if (typeof result !== "number" || !isFinite(result)) throw new Error("invalid");
+    sciExpression = String(round(result));
+  } catch (err) {
+    sciExpression = "";
+    document.getElementById("sci-display").value = "Error";
+    return;
+  }
+  sciRender();
+}
+</script>
+</body>
+</html>
